@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spelling Open">
+<meta name="theme-color" content="#86c8ea">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Spelling open practice</title>
+<meta name="claude:search" content="Spelling test practice with grade-level words from past PSIA and UIL spelling lists for grades 2-3, 4-5 and 6-8. Choose a level and whether to mix in this year's PSIA list, then take 20-word tests read aloud in a recorded voice, with a score page, redo of missed words, and offline use. Sky-blue honeycomb look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, kid-friendly but tidy
+   IDEA: a 20-word spelling quiz, called out like a spelling bee, graded like a test paper
+   PICTURE: a big honeycomb "speaker" button with the answer slot beneath; a graded score sheet at the end
+   COLOUR and TYPE: summer-sky band with a honeycomb pattern, honey-gold speaker hexagon, deep navy ink; Baloo 2 + Nunito
+   LAYOUT: test card first, settings and past sets below */
+:root{color-scheme:light dark;--bg:light-dark(#f1f8fc,#0f1a21);--card:light-dark(#ffffff,#17252e);--ink:light-dark(#0f2533,#e6f2f8);--mute:light-dark(#4f6b7c,#9db6c4);--honey:#86c8ea;--honeyd:light-dark(#1f6f9e,#8fd0f0);--gold:#f6b40e;--onhoney:#0b2433;--ok:light-dark(#2f7d32,#7fd483);--bad:light-dark(#b3261e,#ff8a80);--line:light-dark(#d5e8f2,#2a3d49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 16px;cursor:pointer;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--honeyd);outline-offset:2px}
+button.pri{background:var(--honey);border-color:var(--honey);color:var(--onhoney)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--honey);color:var(--onhoney);background-image:radial-gradient(circle at 90% 10%,#ffd34d 0 20%,transparent 21%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v32L28 63 2 48V16zM28 63v34M2 16 0 15M54 16l2-1' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='2'/%3E%3C/svg%3E")}
+.top h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+.top p{margin:6px 0 0;max-width:62ch}
+.card{background:var(--card);border-radius:24px;padding:clamp(18px,4vw,36px);box-shadow:0 12px 0 -4px var(--honeyd),0 18px 40px rgba(10,40,60,.15);margin-top:-8px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center}
+.hex{width:clamp(120px,22vw,180px);aspect-ratio:1/1.1;border:0;padding:0;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;color:#2b1d0e;transition:transform .15s}
+.hex:hover{transform:scale(1.04)}.hex:active{transform:scale(.96)}
+.hex svg{width:46%;height:auto}
+.hex.talk{animation:pulse .6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-weight:700;font-size:15px}
+.hint{font-weight:400}
+.hint b{color:var(--ink)}
+.ans{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font-size:clamp(22px,4vw,30px);font-family:"Baloo 2",sans-serif;letter-spacing:.06em;padding:8px 14px;border-radius:14px;border:3px solid var(--line);background:var(--bg);min-height:56px}
+.ans input.ok{border-color:var(--ok)}.ans input.bad{border-color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.fb{min-height:56px;margin-top:12px;font-size:18px}
+.fb .big{font-size:clamp(26px,4vw,34px)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.letters span{display:inline-grid;place-items:center;min-width:34px;height:40px;border-radius:8px;background:var(--bg);border:2px solid var(--line);font:800 20px "Baloo 2",sans-serif}
+.letters span.x{border-color:var(--bad);color:var(--bad)}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-top:8px}
+.dots i{height:10px;border-radius:5px;background:var(--line)}
+.dots i.done{background:var(--honeyd)}.dots i.now{background:var(--ink)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}
+.intro{text-align:center;padding:12px 0}
+.intro h2{font-size:clamp(28px,5vw,40px)}
+.intro p{color:var(--mute);margin:8px auto 18px;max-width:46ch}
+.toggles{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 20px}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.seg span{font-weight:700;color:var(--mute);font-size:14px;min-width:3.4em;text-align:right}
+.seg button{border-radius:999px;padding:8px 16px}
+.seg button[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:var(--onhoney)}
+@media(max-width:480px){.seg span{width:100%;text-align:center}}
+.tag{display:inline-block;font:700 11px/1 Nunito,sans-serif;padding:4px 7px;border-radius:999px;background:var(--line);color:var(--mute);vertical-align:middle;margin-left:4px;letter-spacing:.02em}
+.tag.p{background:var(--gold);color:#2b1d0e}
+.fb .saved{color:var(--mute)}.fb .saved b{color:var(--ink);font-family:"Baloo 2",sans-serif;font-size:22px}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ans,.tools,.meta,.letters{justify-content:center}.stage>div{width:100%}}
+/* While a test runs: header hidden and everything packed into the top ~280px, so it stays above the iPad keyboard */
+/* iPad landscape with keyboard up leaves ~175px of page: the whole test card fits in ~155px */
+@media(min-width:601px){
+body.testing .top{display:none}
+body.testing main.band{padding-top:4px;padding-bottom:10px}
+body.testing #testCard{margin-top:0;padding:8px 14px;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;border-radius:18px;box-shadow:0 4px 14px rgba(60,40,0,.12)}
+body.testing .hex{width:78px}
+body.testing .meta{font-size:14px;line-height:1.2}
+body.testing .dots{margin-top:5px}body.testing .dots i{height:7px}
+body.testing .ans{margin:6px 0;flex-wrap:nowrap}
+body.testing .ans input{min-height:46px;font-size:24px;padding:2px 12px;flex:1 1 auto}
+body.testing .ans button{min-height:46px}
+body.testing .row2{display:flex;align-items:center;gap:14px}
+body.testing .tools{flex:none;flex-wrap:nowrap}
+body.testing .fb{flex:1 1 auto;min-height:44px;margin:0;font-size:16px;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
+body.testing .fb .big{font-size:21px}
+body.testing .fb .saved b{font-size:20px}
+body.testing .fb .lbl{display:none}
+body.testing .letters{margin-top:0;flex-wrap:nowrap;gap:0}
+body.testing .letters span{min-width:0;height:auto;border:0;background:none;border-radius:0;font-size:24px;letter-spacing:.04em;color:var(--ink)}
+body.testing .letters span.x{color:var(--bad);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+}
+@media(min-width:601px) and (max-width:1000px){body.testing .row2{flex-wrap:wrap;gap:6px}}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Spelling open practice</h1>
+  <p>20-word tests of grade-level words from past years' PSIA lists, with an option to mix in this year's list. Press the honeycomb to hear the word, type it, and press Enter.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="card" id="introCard">
+  <div class="intro">
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Grade level"><span>Level</span><button type="button" data-level="23">Grades 2–3</button><button type="button" data-level="45">Grades 4–5</button><button type="button" data-level="68">Grades 6–8</button></div>
+      <div class="seg" role="group" aria-label="Which words"><span>Words</span><button type="button" data-mode="mix">PSIA list + off-list</button><button type="button" data-mode="off">Off-list only</button></div>
+    </div>
+    <h2 id="introTitle">Ready for set 1?</h2>
+    <p id="introText">20 words, one at a time. You'll see your score when all 20 are done.</p>
+    <button class="pri" id="begin" type="button" style="font-size:20px;padding:10px 28px">Start the test</button>
+  </div>
+</section>
+
+<section class="card stage" id="testCard" aria-label="Test" hidden>
+  <button class="hex" id="play" aria-label="Say the word">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div>
+    <div class="meta"><span id="setNo"></span><span id="pos"></span><span class="hint" id="hint"></span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <form class="ans" id="form" autocomplete="off">
+      <input id="answer" aria-label="Your spelling" placeholder="type the word…" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" enterkeyhint="go">
+      <button class="pri" id="check" type="submit">Enter</button>
+    </form>
+    <div class="row2">
+      <div class="tools">
+        <button id="again" type="button">Repeat</button>
+        <button id="slow" type="button">Say it slowly</button>
+        <button id="sent" type="button">Use in a sentence</button>
+        <button id="def" type="button">Definition</button>
+        <button id="skip" type="button">Skip</button>
+      </div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,36px);align-items:center}
+.ring{width:clamp(130px,22vw,170px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--honeyd) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:78%;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-content:center}
+.ring b{font:800 clamp(34px,6vw,46px)/1 "Baloo 2",sans-serif}
+.ring small{color:var(--mute);font-weight:700}
+.score h2{font-size:clamp(28px,5vw,40px)}
+.score p{margin:6px 0 14px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+th{text-align:left;color:var(--mute);font-size:14px;font-weight:700;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{color:var(--mute);width:2.5em;text-align:right}
+td.w{font:800 19px "Baloo 2",sans-serif}
+td.y.bad{text-decoration:line-through;text-decoration-thickness:2px}
+td.r{width:3em;text-align:center;font-weight:800;font-size:20px}
+.say{min-height:36px;min-width:36px;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-left:6px}
+.say svg{width:18px;height:18px;display:block}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.btns{justify-content:center}table{font-size:14px}td{padding:6px 4px}td.n{display:none}}
+</style>
+<section class="card" id="scoreCard" hidden>
+  <div class="score">
+    <div class="ring" id="ring" style="--p:0"><div><b id="scoreNum">0</b><small>out of 20</small></div></div>
+    <div>
+      <h2 id="scoreMsg"></h2>
+      <p id="scoreSub"></p>
+      <div class="btns">
+        <button class="pri" id="nextSet" type="button">Next set →</button>
+        <button id="redo" type="button">Redo the missed words</button>
+        <button id="changeSet" type="button">Change level or words</button>
+      </div>
+    </div>
+  </div>
+  <table><thead><tr><th class="n">#</th><th>Word</th><th>Your answer</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+</div></main>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:24px;margin-bottom:6px}
+.note{color:var(--mute);font-size:14px;margin:0 0 10px}
+label{font-weight:700;font-size:15px;display:block;margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--honeyd)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}
+.chk input{width:20px;height:20px;accent-color:var(--honeyd);flex:none}
+.hist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.hist li{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:2px 10px;align-items:center;font-size:15px}
+.hist li small{grid-column:2/4;color:var(--mute);font-size:13px;margin-top:-2px}
+.hist li.none{display:block;color:var(--mute)}
+.hist .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.hist .bar i{display:block;height:100%;background:var(--honeyd)}
+.hist span:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.cov{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.cov i{display:block;height:100%;background:var(--honeyd)}
+</style>
+<section class="band" style="padding-top:8px"><div class="wrap grid">
+  <div class="panel">
+    <h2>Your sets: <span id="covTitle"></span></h2>
+    <p class="note" id="covText"></p>
+    <div class="cov"><i id="cov"></i></div>
+    <ul class="hist" id="hist"></ul>
+    <div class="row" style="margin-top:12px"><button type="button" id="resetAll">Reset this level</button></div>
+    <p class="note" style="margin:14px 0 0">Progress is saved only on this device. <a href="help.html" style="color:var(--honeyd);font-weight:700">How to set up the app</a></p>
+  </div>
+  <div class="panel">
+    <h2>Settings</h2>
+    <label>Voice</label>
+    <p class="note" id="voice" style="margin:2px 0 0">Checking for recorded audio…</p>
+    <label for="rate">Speed <span id="rateV"></span></label>
+    <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="1">
+    <p class="note" style="margin:4px 0 0">"Say it slowly" plays a slower recording of the word.</p>
+    <label>Offline use</label>
+    <p class="note" id="offText" style="margin:2px 0 6px">Save this level's recordings on this device so it works without internet.</p>
+    <button type="button" id="offBtn">Save audio for offline use</button>
+    <label class="chk"><input type="checkbox" id="auto" checked> Say the next word automatically</label>
+    <label class="chk"><input type="checkbox" id="instant"> Show right or wrong after each word (practice mode)</label>
+    <label class="chk"><input type="checkbox" id="spell" checked> In practice mode, spell it out loud after a miss</label>
+  </div>
+</div></section>
+
+<script>
+{
+const N=20, PSIA_SHARE=4;            // in "PSIA + off-list" mode: 16 off-list words and 4 PSIA words
+const LEVELS={'23':{label:'Grades 2–3',mb:80},'45':{label:'Grades 4–5',mb:100},'68':{label:'Grades 6–8',mb:115}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const pad=n=>String(n).padStart(3,'0');
+let DATA=null;                        // {p23,p45,p68,x23,x45,x68}: lists of {src,n,w,alts,h,s,f}
+let level=store.get('open-level','23'),mode=store.get('open-mode','mix');
+let queue=[],i=0,answers=[],answered=false,redo=false;
+
+function parse(src,set){
+  return set.words.map((line,k)=>{
+    const m=line.match(/^(.*?)\s*(?:\((.+)\))?$/);
+    const alts=m[1].split(',').map(s=>s.trim()).filter(Boolean);
+    const h=/^[A-Z]$/.test(m[2]||'')?'':(m[2]||'');
+    return{src,n:k,w:alts[0],alts,h,s:set.sent[k]||'',d:set.def?set.def[k]||'':'',f:set.freq?set.freq[k]:1}})}
+/* words that showed up on more than one past list come up earlier in each cycle */
+function weightedOrder(list){
+  return list.map(it=>({n:it.n,key:-Math.log(Math.random()||1e-9)/it.f})).sort((a,b)=>b.key-a.key).map(x=>x.n)}
+function poolKey(src){return 'open-pool-'+src}
+function take(src,count,avoid){
+  const list=DATA[src];let pool=store.get(poolKey(src),null);
+  if(!Array.isArray(pool)||pool.some(n=>n>=list.length))pool=weightedOrder(list);
+  const out=[];
+  while(out.length<count){
+    if(!pool.length)pool=weightedOrder(list).filter(n=>!out.includes(n));
+    const n=pool.pop();if(!avoid.has(src+n)){out.push(n);avoid.add(src+n)}}
+  store.set(poolKey(src),pool);return out.map(n=>list[n])}
+const lvKey=k=>`open-${k}-${level}`;
+let setNo=0,hist=[];
+function loadLevel(){setNo=store.get(lvKey('setno'),0);hist=store.get(lvKey('hist'),[])}
+
+/* sound: recorded clips when present, otherwise this device's own voice */
+const SILENT="data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
+const synth=window.speechSynthesis;let VOICE=null,unlocked=false;
+const REC={};                         // folder -> {version, complete}
+const AUD=new Audio();AUD.preload='auto';
+const NOVELTY=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ)\b/i;
+const rankV=v=>(/premium|natural|neural/i.test(v.name)?0:/enhanced/i.test(v.name)?1:/google/i.test(v.name)?2:/samantha|ava|zoe|allison|susan/i.test(v.name)?3:5)+(/en[-_]US/i.test(v.lang)?0:.5);
+function loadVoices(){
+  if(!synth)return;const all=synth.getVoices().filter(v=>/^en/i.test(v.lang)&&!NOVELTY.test(v.name));
+  VOICE=all.sort((a,b)=>rankV(a)-rankV(b))[0]||null;showVoice()}
+const levelFolders=()=>['x'+level,'p'+level,'common'];
+function showVoice(){
+  const have=levelFolders().filter(f=>REC[f]);
+  $('voice').innerHTML=have.length===3?`<b style="color:var(--ink)">Recorded voice</b>`
+    :have.length?`<b style="color:var(--ink)">Recorded voice for some words</b>. The rest use this device's voice${VOICE?' ('+esc(VOICE.name)+')':''}, so check that silent mode is off.`
+    :`<b style="color:var(--ink)">This device's voice${VOICE?': '+esc(VOICE.name):''}</b>. Recorded audio isn't available, so check that silent mode is off and the volume is up.`;
+  $('offBtn').disabled=!have.length||!('serviceWorker' in navigator)}
+function talk(on){$('play').classList.toggle('talk',on)}
+let playId=0;
+function stopSound(){playId++;AUD.onended=AUD.onerror=null;try{AUD.pause()}catch(e){}if(synth&&(synth.speaking||synth.pending))synth.cancel();clearTimeout(window._sbT);talk(false)}
+function speak(text,rate){
+  if(!synth){$('fb').innerHTML='<span class="bad">This browser can\'t play sound. Try Safari, Chrome or Edge.</span>';return}
+  const u=new SpeechSynthesisUtterance(text);window._sbU=u;if(VOICE)u.voice=VOICE;u.lang=VOICE?VOICE.lang:'en-US';
+  u.rate=rate||+$('rate').value;u.onstart=()=>talk(true);u.onend=u.onerror=()=>talk(false);
+  window._sbT=setTimeout(()=>synth.speak(u),synth.speaking||synth.pending?150:0)}
+const clipUrl=p=>{const f=p.split('/')[0];return REC[f]?`audio/${p}.mp3?v=${REC[f].version}`:null};
+const CLIPS=new Map();
+function clipBlob(p){
+  const u=clipUrl(p);if(!u)return Promise.reject(new Error('no recording'));
+  if(!CLIPS.has(u)){
+    const pr=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(b));
+    CLIPS.set(u,pr);pr.catch(()=>CLIPS.delete(u));
+    if(CLIPS.size>90){const [k,v]=CLIPS.entries().next().value;CLIPS.delete(k);v.then(x=>setTimeout(()=>URL.revokeObjectURL(x),60000),()=>{})}}
+  return CLIPS.get(u)}
+/* play recorded clips in order; fall back to the device voice reading `text` */
+async function play(paths,text,rate){
+  stopSound();const id=playId;
+  if(paths.some(p=>!clipUrl(p))){speak(text,rate);return}
+  talk(true);
+  let urls;
+  try{urls=await Promise.all(paths.map(clipBlob))}catch(e){if(id===playId){talk(false);speak(text,rate)}return}
+  if(id!==playId)return;
+  let k=0;const r=+$('rate').value;
+  const step=()=>{if(id!==playId)return;if(k>=urls.length){talk(false);return}
+    AUD.src=urls[k++];AUD.defaultPlaybackRate=r;AUD.playbackRate=r;
+    const p=AUD.play();if(p&&p.catch)p.catch(()=>{if(id===playId)talk(false)})};
+  AUD.onended=step;AUD.onerror=()=>{if(id===playId){stopSound();speak(text,rate)}};
+  step()}
+const clip=(it,kind)=>`${it.src}/${kind}/${pad(it.n+1)}`;
+const prefetch=it=>{if(it)['w','s'].forEach(k=>clipBlob(clip(it,k)).catch(()=>{}))};
+function unlock(){if(unlocked)return;unlocked=true;try{AUD.src=SILENT;const p=AUD.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+
+const cur=()=>queue[i];
+const POS={'adj.':'adjective',adj:'adjective',adjective:'adjective',noun:'noun',verb:'verb','conj.':'conjunction',trademark:'trademark'};
+const hintWords=h=>POS[h]?'the '+POS[h]:'as in '+h;
+const spoken=it=>it.h?`${it.w}, ${hintWords(it.h)}. ${it.w}.`:it.w+'.';
+const sayCur=slow=>{const c=cur();if(!c)return;play([clip(c,slow?'slow':'w')],spoken(c),slow?Math.max(.6,+$('rate').value*.7):undefined);prefetch(c);prefetch(queue[i+1])};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').replace(/[‐-―]/g,'-').replace(/[‘’ʼ]/g,"'").toLowerCase();
+const spellKeys=w=>[...w.normalize('NFD').replace(/[\u0300-\u036f]/g,'')].map(ch=>ch==='-'?'hyphen':/['’]/.test(ch)?'apostrophe':/[a-z]/i.test(ch)?ch.toLowerCase():'').filter(Boolean);
+const isRight=(it,a)=>it.alts.some(x=>norm(x)===norm(a));
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const tag=it=>it.src[0]==='p'?'<span class="tag p">PSIA</span>':'<span class="tag">Off-list</span>';
+
+function show(which){['introCard','testCard','scoreCard'].forEach(id=>$(id).hidden=id!==which);document.body.classList.toggle('testing',which==='testCard');if(which==='testCard')window.scrollTo(0,0);else $('answer').blur()}
+function drawSet(){
+  const avoid=new Set();
+  const items=mode==='mix'?[...take('x'+level,N-PSIA_SHARE,avoid),...take('p'+level,PSIA_SHARE,avoid)]:take('x'+level,N,avoid);
+  return shuffle(items)}
+function startSet(){if(!DATA)return;setNo++;store.set(lvKey('setno'),setNo);redo=false;run(drawSet())}
+function run(items){queue=items;i=0;answers=[];answered=false;show('testCard');renderTest();$('fb').textContent='';resetInput();$('answer').focus();sayCur()}
+function resetInput(){$('answer').value='';$('answer').className='';$('check').textContent='Enter'}
+function renderTest(){
+  const c=cur();
+  $('setNo').textContent=`${LEVELS[level].label} · set ${setNo}${redo?' · redo':''}`;
+  $('pos').textContent=`Word ${Math.min(i+1,queue.length)} of ${queue.length}`;
+  $('hint').innerHTML=c&&c.h?(POS[c.h]?`Part of speech: <b>${esc(POS[c.h])}</b>`:`Meaning: <b>${esc(c.h)}</b>`):'';
+  $('sent').disabled=!c||!c.s;$('def').disabled=!c||!c.d;
+  $('dots').style.gridTemplateColumns=`repeat(${queue.length},minmax(0,1fr))`;
+  $('dots').innerHTML=queue.map((_,k)=>{const a=answers[k];const cls=k===i?'now':a?($('instant').checked?(a.ok?'ok':'bad'):'done'):'';return`<i class="${cls}"></i>`}).join('')}
+function lettersHTML(word,att){return '<div class="letters">'+[...word].map((ch,k)=>`<span class="${att!==undefined&&norm(att[k]||'')!==norm(ch)?'x':''}">${esc(ch)}</span>`).join('')+'</div>'}
+function record(a){
+  const c=cur();const ok=a!==''&&isRight(c,a);answers[i]={it:c,a,ok};answered=true;
+  if(!$('instant').checked){const n=i+1;advance();if(i<queue.length)$('fb').innerHTML=a?`<span class="saved">Answer ${n} saved: <b>${esc(a)}</b></span>`:`<span class="saved">Word ${n} skipped.</span>`;return}
+  $('answer').className=ok?'ok':'bad';
+  if(ok){$('fb').innerHTML='<div class="big ok">Correct!</div>';play(['common/x/correct'],'Correct!')}
+  else{$('fb').innerHTML=`<div class="big bad">${a?'Not quite':'Skipped'}</div><span class="lbl">Correct spelling:</span>${lettersHTML(c.w,a||undefined)}`;
+    if($('spell').checked)play(['common/x/spelling',...spellKeys(c.w).map(k=>'common/l/'+k),clip(c,'w')],`The correct spelling is: ${spellKeys(c.w).map(k=>k.length>1?k:k.toUpperCase()).join(', ')}. ${c.w}.`)}
+  $('check').textContent=i===queue.length-1?'See my score':'Next →';renderTest()}
+function advance(){
+  i++;answered=false;resetInput();$('fb').textContent='';
+  if(i>=queue.length){finish();return}
+  renderTest();$('answer').focus();if($('auto').checked)sayCur()}
+function submit(){
+  if(answered){advance();return}
+  const a=$('answer').value.trim();if(!a){$('answer').focus();return}
+  record(a)}
+function finish(){
+  const right=answers.filter(x=>x.ok).length,tot=answers.length,pct=Math.round(right/tot*100);
+  if(!redo){hist.unshift({set:setNo,right,tot,mode,date:new Date().toLocaleDateString()});hist=hist.slice(0,30);store.set(lvKey('hist'),hist)}
+  show('scoreCard');
+  $('scoreNum').textContent=right;$('scoreNum').nextElementSibling.textContent=`out of ${tot}`;
+  $('ring').style.setProperty('--p',pct);
+  $('scoreMsg').textContent=pct===100?'Perfect score!':pct>=90?'Excellent spelling!':pct>=75?'Great job!':pct>=50?'Good effort!':'Keep practicing!';
+  const miss=tot-right;
+  const mixNote=!redo&&mode==='mix'?(()=>{const p=answers.filter(x=>x.it.src[0]==='p'),o=answers.filter(x=>x.it.src[0]==='x');return ` Off-list: ${o.filter(x=>x.ok).length} of ${o.length}. PSIA list: ${p.filter(x=>x.ok).length} of ${p.length}.`})():'';
+  $('scoreSub').textContent=`${LEVELS[level].label}, ${redo?'redo of set':'set'} ${setNo}.${mixNote} `+(miss?`${miss} word${miss>1?'s':''} to review below.`:'Every word spelled correctly.');
+  $('redo').hidden=!miss;$('redo').textContent=`Redo the ${miss} missed word${miss>1?'s':''}`;
+  $('rows').innerHTML=answers.map((x,k)=>`<tr><td class="n">${k+1}</td><td class="w">${esc(x.it.w)}${x.it.alts.length>1?` <small style="font-weight:400">(or ${esc(x.it.alts.slice(1).join(', '))})</small>`:''}<button class="say" type="button" data-k="${k}" aria-label="Hear ${esc(x.it.w)}">${SPK}</button> ${tag(x.it)}</td><td class="y ${x.ok||!x.a?'':'bad'}">${x.a?esc(x.a):'<span style="color:var(--mute)">skipped</span>'}</td><td class="r ${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'}</td></tr>`).join('');
+  renderHist();
+  if(pct===100)play(['common/x/perfect'],'Perfect score! Amazing!');else if(redo)play(['common/x/redo'],'Nice work on the redo!');else play(['common/score/'+String(right).padStart(2,'0')],`You got ${right} out of ${tot}.`);
+  $('nextSet').focus()}
+function coverage(src){const list=DATA[src];const pool=store.get(poolKey(src),null);return Array.isArray(pool)?list.length-pool.length:0}
+function renderHist(){
+  if(!DATA)return;
+  const xs='x'+level,ps='p'+level,xl=DATA[xs].length,pl=DATA[ps].length,xc=Math.min(coverage(xs),xl);
+  $('covTitle').textContent=`${LEVELS[level].label}`;
+  $('covText').textContent=`${xc.toLocaleString()} of ${xl.toLocaleString()} off-list words have come up so far` +
+    (mode==='mix'?`, plus ${Math.min(coverage(ps),pl)} of ${pl} PSIA list words.`:'.')+' Words don\'t repeat until the whole pool has been used.';
+  $('cov').style.width=Math.min(100,xc/xl*100)+'%';
+  $('hist').innerHTML=hist.length?hist.map(h=>`<li><span>Set ${h.set}</span><span class="bar"><i style="width:${h.right/h.tot*100}%"></i></span><span>${h.right} / ${h.tot}</span><small>${h.mode==='mix'?'PSIA + off-list':'Off-list only'}</small></li>`).join(''):'<li class="none">No sets yet at this level.</li>'}
+function intro(){
+  show('introCard');
+  document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===level));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('introTitle').textContent=`Ready for set ${setNo+1}?`;
+  $('introText').textContent=mode==='mix'?`20 words: 16 off-list words and 4 from this year's PSIA list, mixed together.`:`20 off-list words from past years' lists. None are on this year's PSIA list.`;
+  renderHist();showVoice();showOffline()}
+
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;store.set('open-level',level);loadLevel();intro()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;store.set('open-mode',mode);intro()});
+['play','again','slow','sent','def','skip','check'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(document.activeElement===$('answer'))e.preventDefault()}));
+window.addEventListener('focusin',e=>{if(e.target.id==='answer'&&document.body.classList.contains('testing'))setTimeout(()=>window.scrollTo(0,0),250)});
+$('begin').onclick=startSet;
+$('nextSet').onclick=startSet;
+$('changeSet').onclick=intro;
+$('redo').onclick=()=>{const m=answers.filter(x=>!x.ok).map(x=>x.it);redo=true;run(shuffle(m))};
+$('rows').onclick=e=>{const b=e.target.closest('.say');if(b){const x=answers[+b.dataset.k].it;play([clip(x,'w')],spoken(x))}};
+$('form').addEventListener('submit',e=>{e.preventDefault();submit()});
+$('play').onclick=()=>{sayCur();$('answer').focus()};
+$('again').onclick=()=>{sayCur();$('answer').focus()};
+$('slow').onclick=()=>{sayCur(true);$('answer').focus()};
+$('def').onclick=()=>{const c=cur();if(c&&c.d)play([clip(c,'d')],`${c.w}. ${c.d}`);$('answer').focus()};
+$('sent').onclick=()=>{const c=cur();if(c&&c.s)play([clip(c,'s')],`${c.w}. ${c.s} ${c.w}.`);$('answer').focus()};
+$('skip').onclick=()=>{if(!answered)record('')};
+$('rate').oninput=e=>{$('rateV').textContent=(+e.target.value).toFixed(2)+'×';store.set('open-rate',e.target.value)};
+['auto','instant','spell'].forEach(id=>{const v=store.get('open-'+id,null);if(v!==null)$(id).checked=v;$(id).onchange=()=>{store.set('open-'+id,$(id).checked);if(!$('testCard').hidden)renderTest()}});
+$('resetAll').onclick=()=>{
+  if($('resetAll').dataset.sure){
+    ['x'+level,'p'+level].forEach(s=>store.set(poolKey(s),null));setNo=0;hist=[];store.set(lvKey('setno'),0);store.set(lvKey('hist'),[]);
+    $('resetAll').textContent='Reset this level';delete $('resetAll').dataset.sure;intro()}
+  else{$('resetAll').dataset.sure=1;$('resetAll').textContent='Tap again to erase this level\'s sets'}};
+
+const r=store.get('open-rate',null);if(r)$('rate').value=r;$('rateV').textContent=(+$('rate').value).toFixed(2)+'×';
+loadVoices();if(synth)synth.onvoiceschanged=loadVoices;
+loadLevel();
+$('begin').disabled=true;$('introText').textContent='Loading the word lists…';
+fetch('data.json').then(r=>r.json()).then(d=>{
+  DATA={};for(const k of ['p23','p45','p68','x23','x45','x68'])DATA[k]=parse(k,d[k]);
+  $('begin').disabled=false;intro()}).catch(()=>{$('introText').textContent='The word lists could not load. Check the internet connection and reload.'});
+
+/* recorded audio: each folder in audio/ has a manifest.json written by make_audio.py */
+['p23','p45','p68','x23','x45','x68','common'].forEach(f=>fetch(`audio/${f}/manifest.json`,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(m=>{
+  if(!m||!m.version)return;REC[f]=m;showVoice();showOffline();
+  if(window.caches)caches.open('open-audio').then(c=>c.keys().then(ks=>ks.forEach(q=>{if(q.url.includes(`/audio/${f}/`)&&!q.url.includes('v='+m.version))c.delete(q)}))).catch(()=>{});
+}).catch(()=>{}));
+
+/* offline: the service worker keeps the app and every clip it has fetched */
+if('serviceWorker' in navigator&&location.protocol!=='file:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+const levelClips=()=>{
+  const out=[];
+  for(const s of ['x'+level,'p'+level])if(REC[s]&&DATA)DATA[s].forEach(it=>['w','slow','s','d'].forEach(k=>out.push(clip(it,k))));
+  if(REC.common)out.push(...'abcdefghijklmnopqrstuvwxyz'.split('').map(c=>'common/l/'+c),'common/l/hyphen','common/l/apostrophe','common/x/spelling','common/x/correct','common/x/perfect','common/x/redo',...Array.from({length:21},(_,n)=>'common/score/'+String(n).padStart(2,'0')));
+  return out};
+const offKey=()=>'open-offline-'+level;
+const offVersion=()=>levelFolders().map(f=>REC[f]?REC[f].version:'-').join('|');
+function showOffline(){
+  const mb=LEVELS[level].mb;
+  if(store.get(offKey(),null)===offVersion()&&levelFolders().some(f=>REC[f])){$('offText').textContent=`All ${LEVELS[level].label} recordings are saved on this device, so this level works without internet.`;$('offBtn').textContent='Check saved audio again'}
+  else{$('offText').textContent=`Save every ${LEVELS[level].label} recording on this device so this level works without internet (about ${mb} MB).`;$('offBtn').textContent=`Save ${LEVELS[level].label} audio for offline use`}}
+$('offBtn').onclick=async()=>{
+  if(!navigator.serviceWorker||!navigator.serviceWorker.controller){$('offText').textContent='Almost ready: close and reopen the app (or reload the page) once, then tap this again.';return}
+  const list=levelClips();if(!list.length)return;let done=0,bad=0;const total=list.length;$('offBtn').disabled=true;
+  const work=async()=>{while(list.length){const p=list.pop();try{const r=await fetch(clipUrl(p));if(!r.ok)bad++;await r.arrayBuffer()}catch(e){bad++}done++;if(done%25===0||!list.length)$('offText').textContent=`Saving recordings… ${done.toLocaleString()} of ${total.toLocaleString()}`}};
+  await Promise.all(Array.from({length:6},work));
+  $('offBtn').disabled=false;
+  if(bad>20){$('offText').textContent=`Saved most recordings, but ${bad} couldn't be downloaded. Check the internet connection and tap again.`}
+  else{store.set(offKey(),offVersion());showOffline()}};
+}
+</script>
+</body>
+</html>
