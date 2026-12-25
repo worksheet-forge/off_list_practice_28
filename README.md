@@ -2,8 +2,8 @@
 
 A spelling bee practice app with grade-level words from past years' lists, for going beyond the current PSIA study list. It reads each word aloud, your child types it, and it scores each 20-word test. No account or sign-up needed.
 
-Live site: https://worksheet-forge.github.io/practice/
-Setup help for families: https://worksheet-forge.github.io/practice/help.html
+Live site: https://worksheet-forge.github.io/off_list_practice_28/
+Setup help for families: https://worksheet-forge.github.io/off_list_practice_28/help.html
 
 ## How it works
 
